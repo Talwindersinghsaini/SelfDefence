@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #21262d #0a0a0f;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #21262d;
+    border-radius: 3px;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .panel-card {
+    @apply bg-pds-surface border border-pds-border rounded-lg overflow-hidden;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.03);
+  }
+  .panel-card:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.06);
+  }
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-pds-border;
+  }
+  .panel-title {
+    @apply font-heading font-semibold text-sm uppercase tracking-wider text-pds-text;
+  }
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block mr-2;
+  }
+  .status-dot-green {
+    @apply bg-pds-green;
+    box-shadow: 0 0 6px rgba(0, 230, 118, 0.5);
+  }
+  .status-dot-amber {
+    @apply bg-pds-amber;
+    box-shadow: 0 0 6px rgba(255, 184, 0, 0.5);
+  }
+  .status-dot-red {
+    @apply bg-pds-red;
+    box-shadow: 0 0 6px rgba(255, 59, 59, 0.5);
+  }
+  .btn-primary {
+    @apply px-4 py-2 bg-pds-cyan/10 text-pds-cyan border border-pds-cyan/30 rounded font-medium text-sm hover:bg-pds-cyan/20 transition-colors;
+  }
+  .btn-danger {
+    @apply px-4 py-2 bg-pds-red/10 text-pds-red border border-pds-red/30 rounded font-medium text-sm hover:bg-pds-red/20 transition-colors;
+  }
+  .btn-ghost {
+    @apply px-4 py-2 text-pds-text-dim hover:text-pds-text hover:bg-pds-surface-light rounded font-medium text-sm transition-colors;
+  }
+  .input-field {
+    @apply w-full bg-pds-bg border border-pds-border rounded px-3 py-2 text-sm text-pds-text placeholder-pds-text-dim focus:outline-none focus:border-pds-cyan/50 transition-colors;
+  }
+  .scanline-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 240, 255, 0.008) 2px,
+      rgba(0, 240, 255, 0.008) 4px
+    );
+    z-index: 9999;
+  }
+  .glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.1), inset 0 0 15px rgba(0, 240, 255, 0.03);
+  }
+  .big-number {
+    @apply font-mono text-3xl font-bold tracking-tight;
+  }
+  .data-label {
+    @apply text-xs text-pds-text-dim uppercase tracking-wider font-medium;
+  }
+}
+
+/* React Grid Layout styles */
+.react-grid-layout {
+  position: relative;
+}
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.react-grid-item.resizing {
+  z-index: 1;
+  will-change: width, height;
+}
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+.react-grid-placeholder {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px dashed rgba(0, 240, 255, 0.3);
+  border-radius: 8px;
+  opacity: 1;
+  transition-duration: 100ms;
+  z-index: 2;
+}
+.react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+.react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid rgba(0, 240, 255, 0.3);
+  border-bottom: 2px solid rgba(0, 240, 255, 0.3);
+}
+.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
