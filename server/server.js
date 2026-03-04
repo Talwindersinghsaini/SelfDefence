@@ -20,15 +20,13 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
-// Public routes
-app.post('/api/auth/register', authRoutes);
-app.post('/api/auth/login', authRoutes);
+// Auth routes (router handles its own middleware for /me)
+app.use('/api/auth', authRoutes);
 
 // Webhook receiver (public)
 app.post('/api/integrations/webhook/:userId', integrationRoutes);
 
-// Protected routes
-app.use('/api/auth', authMiddleware, authRoutes);
+// Protected routes (auth required)
 app.use('/api/panels', authMiddleware, panelRoutes);
 app.use('/api/ai', authMiddleware, aiRoutes);
 app.use('/api/mcp', authMiddleware, mcpRoutes);
